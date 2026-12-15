@@ -1,0 +1,17 @@
+# /etc/netplan/01-netcfg.yaml
+# Servidor del Ciberespacio (entorno de simulación en VirtualBox)
+#   enp0s3 -> salida a la red municipal / Internet (DHCP)
+#   enp0s8 -> red del aula, VLAN 20 (192.168.200.0/24)
+network:
+  version: 2
+  ethernets:
+    enp0s3:
+      dhcp4: true
+      nameservers:
+        addresses:
+          - 8.8.8.8
+          - 1.1.1.1
+    enp0s8:
+      dhcp4: false
+      addresses:
+        - 192.168.200.1/24

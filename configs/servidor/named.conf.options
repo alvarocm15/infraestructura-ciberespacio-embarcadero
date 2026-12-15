@@ -1,0 +1,13 @@
+// /etc/bind/named.conf.options
+options {
+        directory "/var/cache/bind";
+
+        // Solo se responde y se hace recursión para la red del aula
+        listen-on { 127.0.0.1; 192.168.200.1; };
+        allow-query { 127.0.0.1; 192.168.200.0/24; };
+        allow-recursion { 127.0.0.1; 192.168.200.0/24; };
+
+        forwarders { 8.8.8.8; 1.1.1.1; };
+        dnssec-validation auto;
+        listen-on-v6 { none; };
+};

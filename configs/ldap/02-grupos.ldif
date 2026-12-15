@@ -1,0 +1,16 @@
+# Grupos POSIX
+# Carga:  ldapadd -x -D cn=admin,dc=ciberespacio,dc=ayto -W -f 02-grupos.ldif
+
+dn: cn=profesores,ou=grupos,dc=ciberespacio,dc=ayto
+objectClass: top
+objectClass: posixGroup
+cn: profesores
+gidNumber: 2000
+memberUid: profesor
+
+dn: cn=alumnos,ou=grupos,dc=ciberespacio,dc=ayto
+objectClass: top
+objectClass: posixGroup
+cn: alumnos
+gidNumber: 3000
+memberUid: alumno

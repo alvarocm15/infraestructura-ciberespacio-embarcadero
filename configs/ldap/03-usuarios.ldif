@@ -1,0 +1,31 @@
+# Usuarios POSIX
+# Carga:  ldapadd -x -D cn=admin,dc=ciberespacio,dc=ayto -W -f 03-usuarios.ldif
+#
+# Las contraseñas NO se guardan en este fichero. Tras cargarlo, se
+# asignan con:
+#   ldappasswd -x -D cn=admin,dc=ciberespacio,dc=ayto -W -S uid=profesor,ou=usuarios,dc=ciberespacio,dc=ayto
+#   ldappasswd -x -D cn=admin,dc=ciberespacio,dc=ayto -W -S uid=alumno,ou=usuarios,dc=ciberespacio,dc=ayto
+
+dn: uid=profesor,ou=usuarios,dc=ciberespacio,dc=ayto
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+cn: Profesor
+sn: Ciberespacio
+uid: profesor
+uidNumber: 2001
+gidNumber: 2000
+homeDirectory: /home/profesor
+loginShell: /bin/bash
+
+dn: uid=alumno,ou=usuarios,dc=ciberespacio,dc=ayto
+objectClass: inetOrgPerson
+objectClass: posixAccount
+objectClass: shadowAccount
+cn: Alumno
+sn: Ciberespacio
+uid: alumno
+uidNumber: 3001
+gidNumber: 3000
+homeDirectory: /home/alumno
+loginShell: /bin/bash

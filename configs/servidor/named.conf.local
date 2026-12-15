@@ -1,0 +1,12 @@
+// /etc/bind/named.conf.local
+// Zonas del Ciberespacio (BIND9 en ciberserver, 192.168.200.1)
+
+zone "ciberespacio.ayto" {
+        type master;
+        file "/etc/bind/db.ciberespacio";
+};
+
+zone "200.168.192.in-addr.arpa" {
+        type master;
+        file "/etc/bind/db.200";
+};

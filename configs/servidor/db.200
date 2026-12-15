@@ -1,0 +1,12 @@
+; /etc/bind/db.200  -  Zona inversa 192.168.200.0/24 (IP -> nombre)
+$TTL    604800
+@       IN      SOA     ciberserver.ciberespacio.ayto. root.ciberespacio.ayto. (
+                              2         ; Serial
+                         604800         ; Refresh
+                          86400         ; Retry
+                        2419200         ; Expire
+                         604800 )       ; Negative Cache TTL
+;
+@       IN      NS      ciberserver.ciberespacio.ayto.
+1       IN      PTR     ciberserver.ciberespacio.ayto.
+10      IN      PTR     pc-profesor.ciberespacio.ayto.

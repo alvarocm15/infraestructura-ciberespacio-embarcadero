@@ -1,0 +1,30 @@
+# =====================================================================
+# Endurecimiento recomendado de la gestión de los HP ProCurve 3500yl
+# (aplicar en AMBOS switches, en modo configuración)
+# =====================================================================
+# En la configuración de fábrica la gestión se hace por Telnet (texto
+# plano) y existe la comunidad SNMP "public" con permisos Unrestricted
+# (lectura y escritura). Ambas cosas deben corregirse.
+
+configure
+
+# 1. Contraseñas de acceso
+password manager          # pide la contraseña de administrador
+password operator         # pide la contraseña de solo lectura
+
+# 2. Sustituir Telnet por SSH
+crypto key generate ssh rsa
+ip ssh
+no telnet-server
+
+# 3. Interfaz web: desactivar (o usar solo HTTPS si se necesita)
+no web-management
+
+# 4. SNMP: eliminar la comunidad por defecto
+no snmp-server community "public"
+
+# 5. Restringir desde qué IP se puede gestionar el switch
+#    (solo equipos de la red de gestión 192.168.1.0/24)
+ip authorized-managers 192.168.1.0 255.255.255.0 access manager
+
+write memory

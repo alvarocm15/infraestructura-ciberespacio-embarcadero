@@ -1,0 +1,11 @@
+# Estructura base del directorio del Ciberespacio
+# Base DN: dc=ciberespacio,dc=ayto  (la misma en todos los ficheros)
+# Carga:  ldapadd -x -D cn=admin,dc=ciberespacio,dc=ayto -W -f 01-estructura.ldif
+
+dn: ou=usuarios,dc=ciberespacio,dc=ayto
+objectClass: organizationalUnit
+ou: usuarios
+
+dn: ou=grupos,dc=ciberespacio,dc=ayto
+objectClass: organizationalUnit
+ou: grupos

@@ -1,0 +1,14 @@
+; /etc/bind/db.ciberespacio  -  Zona directa (nombre -> IP)
+$TTL    604800
+@       IN      SOA     ciberserver.ciberespacio.ayto. root.ciberespacio.ayto. (
+                              6         ; Serial (incrementar en cada cambio)
+                         604800         ; Refresh
+                          86400         ; Retry
+                        2419200         ; Expire
+                         604800 )       ; Negative Cache TTL
+;
+@               IN      NS      ciberserver.ciberespacio.ayto.
+@               IN      A       192.168.200.1
+; Registros de host (A)
+ciberserver     IN      A       192.168.200.1
+pc-profesor     IN      A       192.168.200.10
